@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="btns">
+        <button id="add">Add More Notes</button>
+        <div>
+            <button id="high" value="high">High Priority</button>
+            <button id="medium" value="medium">Medium Priority</button>
+            <button id="low" value="low">Low Priority</button>
+        </div>
+    </div>
+    <div class="form-section">
+        <form>  
+            <input type="text" id="nam" placeholder="Task Name"/>
+            <input type="text" id="desc" placeholder="Task Description"/>
+            <input type="date" id="duedate" placeholder="Due Date"/>
+            <select id="pri">Priority
+                <option id="high"  name="pri" value="High">High</option>
+                <option  id="medium" name="pri" value="Medium">Medium</option>
+                <option id="low" name="pri" value="Low">Low</option>
+
+            </select>
+            <div class="form-btn">
+                <button id="addTask">Add</button><button id="close">Close</button>
+            </div>
+        </form>
+    </div>
+    <div class="main">
+        <!-- <div class="container">
+            <div class="contain">
+                <div class="upper-part">
+                    <h2>High</h2>
+                    <p>2025-01-18</p>
+                 </div>
+                <div class="desc">
+                    <h4>Complete Assignment</h4>
+                    <p>Finish Angular CRUD module.</p>
+                </div>
+                <div class="down-btn"><button>Update</button><button>Delete</button></div>
+            </div>
+            
+        </div> -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,174 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body{
+    height: 100%;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background-color: black;
+}
+
+.btns{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 1rem;
+}
+button{
+    border: 1px solid white;
+    padding: .5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+#add{
+     background-color: darkcyan;
+}
+#high{
+    background-color: #fc0000bd;
+}
+#medium{
+    background-color: rgb(202, 149, 13);
+}
+#low{
+    background-color: rgb(1, 129, 1);
+}
+/* form */
+
+.form-section{
+    display: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 2;
+    /* display: flex; */
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+}
+form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 300px;
+    height: 600px;
+}
+::placeholder{
+    color: white;
+}
+form input{
+    font-size: 1rem;
+    background-color: black;
+    color: white;
+    border: 1px solid darkcyan ;
+    padding: 1rem 0.5rem;
+    border-radius: 1rem;
+    margin: .5rem 0;
+}
+input:focus,select:focus{
+    outline: none;
+}
+select{
+    font-size: 1rem;
+    background-color: black;
+    color: white;
+    border: 1px solid darkcyan ;
+    padding: 1rem 0.5rem;
+    border-radius: 1rem;
+}
+.form-btn{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 1rem;    
+}
+.form-btn button{
+    background-color: darkcyan ;
+    padding: .5rem 1.2rem;
+    font-size: 1rem;
+}
+
+
+/* container */
+.main{
+     padding: 2rem;
+    width: 100%;
+}
+.container{
+    display: inline-flex;
+    margin: 2rem;
+}
+.contain{
+     box-shadow: 0 0 10px rgba(0,0,0,0.2);
+     border: 1px solid darkcyan;
+     background-color: black;
+    border-radius: 15px;
+    width: 250px;
+    height: 300px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
+}
+.upper-part{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    width: 100%;
+}
+.high{
+        background-color: #fc0000bd;
+        font-size: 1rem;
+        border-radius: 1rem;
+        padding: .5rem 1rem;
+}
+.medium{
+        background-color: rgb(202, 149, 13);
+        font-size: 1rem;
+        border-radius: 1rem;
+        padding: .5rem 1rem;
+}
+.low{
+        background-color: rgb(1, 129, 1);
+        font-size: 1rem;
+        border-radius: 1rem;
+        padding: .5rem 1rem;
+}
+.upper-part p{
+    color: white;
+    padding: .5rem;
+}
+.desc h4{
+    font-size: 1.3rem;
+    color: darkcyan;
+    margin: 1rem 0;
+}
+.desc p{
+        color: white;
+        font-size: 1rem;
+
+}
+.down-btn{
+    display: flex;
+    gap: 1rem;
+}
+.down-btn button{
+    background-color: darkcyan ;
+}
+   
+
+.no-data{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 150px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
