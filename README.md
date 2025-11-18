@@ -30,4 +30,7 @@ I made this mainly to practice CRUD, filters, and how to store data on the clien
 - Add backend + database
 - Multi-user login with authentication
 
+----What I Updated In This
+-Replaced LocalStorage with Fake API
+
 
