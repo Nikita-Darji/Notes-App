@@ -28,13 +28,13 @@ button{
 #add{
      background-color: darkcyan;
 }
-#high{
+#btnhigh{
     background-color: #fc0000bd;
 }
-#medium{
+#btnmedium{
     background-color: rgb(202, 149, 13);
 }
-#low{
+#btnlow{
     background-color: rgb(1, 129, 1);
 }
 /* form */

@@ -1,26 +1,26 @@
-let todos = [
-  {
-    id: 1736942000001,
-    name: "Complete Assignment",
-    priority: "High",
-    description: "Finish Angular CRUD module.",
-    dueDate: "2025-01-18"
-  },
-  {
-    id: 1736942000002,
-    name: "Call Doctor",
-    priority: "Medium",
-    description: "Book an appointment for Monday",
-    dueDate: "2025-01-22"
-  },
-  {
-    id: 1736942000003,
-    name: "Read Book",
-    priority: "Low",
-    description: "Read 20 pages of clean code",
-    dueDate: "2025-01-25"
-  }
-];
+// let todos = [
+//   {
+//     id: 1736942000001,
+//     name: "Complete Assignment",
+//     priority: "High",
+//     description: "Finish Angular CRUD module.",
+//     dueDate: "2025-01-18"
+//   },
+//   {
+//     id: 1736942000002,
+//     name: "Call Doctor",
+//     priority: "Medium",
+//     description: "Book an appointment for Monday",
+//     dueDate: "2025-01-22"
+//   },
+//   {
+//     id: 1736942000003,
+//     name: "Read Book",
+//     priority: "Low",
+//     description: "Read 20 pages of clean code",
+//     dueDate: "2025-01-25"
+//   }
+// ];
 
 // 
 let nam = document.querySelector("#nam")
@@ -30,18 +30,39 @@ let pri = document.querySelector("#pri")
 let addTask = document.querySelector('#addTask')
 let close = document.querySelector('#close')
 
-let btnhigh = document.querySelector('#high')
-let btnmedium = document.querySelector('#medium')
-let btnlow = document.querySelector('#low')
+let btnhigh = document.querySelector('#btnhigh')
+let btnmedium = document.querySelector('#btnmedium')
+let btnlow = document.querySelector('#btnlow')
 
-// 
+
 
 let add = document.querySelector('#add')
 
 let formSection = document.querySelector('.form-section')
 
 let main = document.querySelector('.main')
-let todo = JSON.parse(localStorage.getItem("todo")) || [...todos];
+
+
+//-----------API----------///
+let todo = JSON.parse(localStorage.getItem("todoAPI")) || [];
+
+if(!todo || todo.length===0){
+fetch("./todo.json")
+.then(res=>res.json())
+.then(data=>{
+  todo=data
+  localStorage.setItem("todoAPI",JSON.stringify(todo))
+  showData(todo)
+})
+.catch(err=>console.log("API ERROR:",err))
+}else{
+  showData()
+}
+
+
+
+//-----------API----------///
+
 
 //toggle Form
 add.addEventListener('click',function(){
@@ -108,9 +129,20 @@ function addTodo(){
     description:desc.value,
     dueDate:duedate.value,
     }
-    saveLocal(addTask)
+    // saveLocal(addTask)  localStorage
+    fakeAPI(addTask)
 }
-
+function fakeAPI(addTask){
+  console.log("Sending to fake API:");
+  
+  setTimeout(()=>{
+    todo.push(addTask)
+    localStorage.setItem('todoAPI',JSON.stringify(todo))
+    showData(todo)
+    alert("Data Fatched from Fake API")
+    
+  },5000)
+}
 function saveLocal(addTask){
 
     todo.push(addTask)
@@ -118,10 +150,13 @@ function saveLocal(addTask){
     showData()
 
 }
+
 addTask.addEventListener("click",function(e){
     e.preventDefault();
     addTodo();
+    formSection.style.display="none"
     e.target.form.reset();
+
 })
 
 function deleteTodo(id){
@@ -198,3 +233,7 @@ btnlow.addEventListener('click',function(){
     showData()
   }
 })
+
+
+
+
